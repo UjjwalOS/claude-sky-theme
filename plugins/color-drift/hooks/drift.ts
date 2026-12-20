@@ -52,7 +52,7 @@ const look = picture(p => {
 
   const uv = p.uv + flow - s.xy / span - vec2(pushX, pushY) / span
   const base = scene.sample(uv).rgb
-  const col = base + vec3(1, 0.92, 1) * s.z * 0.3 + vec3(1, 0.85, 0.65) * min(ring, 1) * 0.1
+  const col = base + vec3(1, 0.88, 0.92) * s.z * 0.22 + vec3(1, 0.85, 0.65) * min(ring, 1) * 0.1
   return vec4(clamp(col, vec3(0, 0, 0), vec3(1, 1, 1)), 1)
 })
 

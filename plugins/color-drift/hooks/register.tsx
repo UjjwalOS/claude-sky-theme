@@ -5,7 +5,7 @@ import { makeColors } from './make-colors.js'
 // Cool neutral panels that suit both looks.
 const { theme, problems } = makeColors({
   label: 'Color drift',
-  roles: { accent: '#c2415d', danger: '#b3392f', success: '#4e7d3a', warning: '#a86f14', pro: '#6d4f94' },
+  roles: { accent: '#b4566f', danger: '#b3392f', success: '#4e7d3a', warning: '#a86f14', pro: '#6d4f94' },
   light: {
     gray: {
       anchors: {
@@ -33,35 +33,36 @@ const { theme, problems } = makeColors({
   },
 })
 
-// Calm grey top, a soft rose-red glow rising from the bottom edge.
+// Matched to the new.computer/dot video: cool grey, a dusty rose glow breathing at the bottom.
 const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1600" preserveAspectRatio="xMidYMid slice">
 <style>
-.bg{fill:#e6e5e9}
-.g{transform-box:view-box;transform-origin:50% 100%;animation:rise 18s ease-in-out infinite alternate}
-.h{transform-box:view-box;transform-origin:50% 100%;animation:roll 26s ease-in-out infinite alternate}
-@keyframes rise{0%{transform:translate(0,0) scale(1,1)}50%{transform:translate(-40px,-30px) scale(1.06,1.12)}100%{transform:translate(40px,10px) scale(1.02,.94)}}
-@keyframes roll{0%{transform:translate(0,0)}50%{transform:translate(90px,-20px)}100%{transform:translate(-80px,-10px)}}
-@media (prefers-color-scheme: dark){.bg{fill:#141317}.g,.h{opacity:.8}}
+.bg{fill:#eceaed}
+.g{transform-box:view-box;transform-origin:50% 100%;animation:breathe 12s ease-in-out infinite alternate}
+.h{transform-box:view-box;transform-origin:50% 100%;animation:roll 23s ease-in-out infinite alternate}
+@keyframes breathe{0%{transform:scale(1,.7)}50%{transform:scale(1.05,1.15)}100%{transform:scale(.98,.9)}}
+@keyframes roll{0%{transform:translate(-70px,0)}50%{transform:translate(60px,-30px)}100%{transform:translate(-30px,10px)}}
+@media (prefers-color-scheme: dark){.bg{fill:#17151a}.g,.h{opacity:.55}}
 </style>
 <defs>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#d98a96" stop-opacity="0"/>
-<stop offset=".55" stop-color="#d98a96" stop-opacity=".35"/>
-<stop offset="1" stop-color="#cf6f7e" stop-opacity=".9"/>
+<stop offset="0" stop-color="#e5cbd5" stop-opacity="0"/>
+<stop offset=".6" stop-color="#e5cbd5" stop-opacity=".55"/>
+<stop offset="1" stop-color="#dfb3c0"/>
 </linearGradient>
-<filter id="f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="60"/></filter>
+<filter id="f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="70"/></filter>
 </defs>
 <rect class="bg" width="1000" height="1600"/>
-<rect y="1000" width="1000" height="600" fill="url(#fade)"/>
-<g filter="url(#f)">
 <g class="g">
-<ellipse cx="500" cy="1620" rx="700" ry="260" fill="#e0909c"/>
-<ellipse cx="250" cy="1560" rx="320" ry="160" fill="#d4687a"/>
+<rect y="1050" width="1000" height="550" fill="url(#fade)"/>
+<g filter="url(#f)">
+<ellipse cx="500" cy="1640" rx="720" ry="300" fill="#e4bdca"/>
+<ellipse cx="80" cy="1600" rx="300" ry="200" fill="#d8a6b6"/>
+<ellipse cx="940" cy="1600" rx="300" ry="200" fill="#dcacbb"/>
 </g>
-<g class="h">
-<ellipse cx="760" cy="1580" rx="360" ry="170" fill="#e8a3a2"/>
-<ellipse cx="480" cy="1500" rx="260" ry="110" fill="#c95b70" opacity=".7"/>
 </g>
+<g class="h" filter="url(#f)">
+<ellipse cx="620" cy="1590" rx="320" ry="140" fill="#f7d4db"/>
+<ellipse cx="380" cy="1610" rx="220" ry="110" fill="#f0cdd4"/>
 </g>
 </svg>`
 
