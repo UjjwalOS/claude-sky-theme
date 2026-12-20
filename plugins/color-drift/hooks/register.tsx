@@ -21,13 +21,13 @@ const { theme, problems } = makeColors({
   dark: {
     gray: {
       anchors: {
-        'surface-0': '#151418',
-        'surface-1': '#1c1b20',
-        'surface-2': '#232228',
-        'surface-3': '#29282f',
-        'text-primary': '#efeef3',
-        'text-secondary': '#c8c6d0',
-        'text-muted': '#a3a0ad',
+        'surface-0': '#151216',
+        'surface-1': '#1c181d',
+        'surface-2': '#231f25',
+        'surface-3': '#29242b',
+        'text-primary': '#f2edf1',
+        'text-secondary': '#cdc5cc',
+        'text-muted': '#a89fa8',
       },
     },
   },
@@ -37,21 +37,28 @@ const { theme, problems } = makeColors({
 const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
 <style>
 .bg{fill:#ebeaeb}
+.a0{stop-color:#f2dadf}.a1{stop-color:#ecc6cf}
+.p0{stop-color:#f7cbc2}.m0{stop-color:#dba9b8}
 .g{transform-box:view-box;transform-origin:50% 100%;animation:breathe 9s ease-in-out infinite alternate}
 .h{transform-box:view-box;transform-origin:50% 100%;animation:roll 13s ease-in-out infinite alternate}
 .k{transform-box:view-box;transform-origin:50% 100%;animation:roll 17s ease-in-out infinite alternate-reverse}
 @keyframes breathe{0%{transform:scale(1,.7)}100%{transform:scale(1,1.25)}}
 @keyframes roll{0%{transform:translate(-260px,10px) scale(1,.8)}100%{transform:translate(260px,-10px) scale(1,1.2)}}
-@media (prefers-color-scheme: dark){.bg{fill:#17151a}.g,.h,.k{opacity:.4}}
+@media (prefers-color-scheme: dark){
+.bg{fill:#141116}
+.a0{stop-color:#4a2236}.a1{stop-color:#7a3350}
+.p0{stop-color:#d0707c}.m0{stop-color:#6a3a78}
+.h{opacity:.6}
+}
 </style>
 <defs>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#f2dadf" stop-opacity="0"/>
-<stop offset=".5" stop-color="#f2dadf" stop-opacity=".6"/>
-<stop offset="1" stop-color="#ecc6cf"/>
+<stop class="a0" offset="0" stop-opacity="0"/>
+<stop class="a0" offset=".5" stop-opacity=".6"/>
+<stop class="a1" offset="1"/>
 </linearGradient>
-<radialGradient id="p"><stop offset="0" stop-color="#f7cbc2" stop-opacity=".9"/><stop offset="1" stop-color="#f7cbc2" stop-opacity="0"/></radialGradient>
-<radialGradient id="m"><stop offset="0" stop-color="#dba9b8" stop-opacity=".8"/><stop offset="1" stop-color="#dba9b8" stop-opacity="0"/></radialGradient>
+<radialGradient id="p"><stop class="p0" offset="0" stop-opacity=".9"/><stop class="p0" offset="1" stop-opacity="0"/></radialGradient>
+<radialGradient id="m"><stop class="m0" offset="0" stop-opacity=".8"/><stop class="m0" offset="1" stop-opacity="0"/></radialGradient>
 </defs>
 <rect class="bg" width="1600" height="1000"/>
 <rect class="g" y="700" width="1600" height="300" fill="url(#fade)"/>
@@ -61,8 +68,18 @@ const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" pr
 </svg>`
 
 
+// The person's message card: white by day, a soft plum-grey by night.
+const colors = {
+  ...theme,
+  inputs: {
+    ...theme.inputs,
+    light: { ...theme.inputs.light, 'bg-user-message': '#ffffff' as const, 'text-user-message': '#1c1b22' as const },
+    dark: { ...theme.inputs.dark, 'bg-user-message': '#2e2831' as const, 'text-user-message': '#f2edf1' as const },
+  },
+}
+
 const LOOK: ThemeSetArgs = {
-  colors: theme,
+  colors,
   backdrop: { scene: 'glow', glass: { blur: 28, opacity: 0.6 } },
 }
 
@@ -75,8 +92,8 @@ const STYLE: ThemeSetArgs['style'] = {
     fontFamily: ['sans'],
     fontSize: 16,
     lineHeight: 26,
-    backgroundColor: '#ffffff',
-    color: '#1c1b22',
+    backgroundColor: 'bg-user-message',
+    color: 'text-user-message',
     radius: 22,
     paddingX: 18,
     paddingY: 14,
