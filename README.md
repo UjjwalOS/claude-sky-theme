@@ -1,6 +1,6 @@
 # Claude sky theme
 
-An animated background for the Claude desktop and mobile apps: a deep blue sky, a glowing white-lavender wave, and pink fading into orange at the bottom. The colors drift slowly. In the desktop app, moving the mouse stirs them and leaves a soft glow, and each click sends out a gentle ripple. Dark mode dims the scene so text stays readable.
+Animated backgrounds for the Claude desktop and mobile apps. **Glow** (the default) keeps a calm grey screen with a soft rose-red glow moving along the bottom edge. **Sky** is a deep blue sky with a glowing white-lavender wave and pink fading into orange. Switch any time with `/backdrop glow` or `/backdrop sky`. In the desktop app, moving the mouse stirs them and leaves a soft glow, and each click sends out a gentle ripple. Dark mode dims the scene so text stays readable.
 
 ## Install
 

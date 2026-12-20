@@ -1,1 +1,1 @@
-{ "name": "color-drift", "version": "0.1.0", "license": "MIT", "description": "Animated blue-to-sunset sky glow behind Claude that follows your mouse" }
+{ "name": "color-drift", "version": "0.2.0", "license": "MIT", "description": "Animated backgrounds behind Claude: a rose glow along the bottom, or a blue sunset sky. Switch with /backdrop" }
