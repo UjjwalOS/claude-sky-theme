@@ -37,54 +37,52 @@ const { theme, problems } = makeColors({
 const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
 <style>
 .bg{fill:#ebeaeb}
-.g{transform-box:view-box;transform-origin:50% 100%;animation:breathe 12s ease-in-out infinite alternate}
-.h{transform-box:view-box;transform-origin:50% 100%;animation:roll 23s ease-in-out infinite alternate}
-.r{animation:rays 30s ease-in-out infinite alternate}
-@keyframes breathe{0%{transform:scale(1,.85)}50%{transform:scale(1.03,1.12)}100%{transform:scale(.99,.95)}}
-@keyframes roll{0%{transform:translate(-110px,0)}50%{transform:translate(100px,-25px)}100%{transform:translate(-50px,10px)}}
-@keyframes rays{0%{opacity:.45}100%{opacity:.85}}
-@media (prefers-color-scheme: dark){.bg{fill:#17151a}.g,.h{opacity:.6}.r{display:none}}
+.g{transform-box:view-box;transform-origin:50% 100%;animation:breathe 14s ease-in-out infinite alternate}
+.h{transform-box:view-box;transform-origin:50% 100%;animation:roll 24s ease-in-out infinite alternate}
+@keyframes breathe{0%{transform:scale(1,.8)}50%{transform:scale(1.02,1.15)}100%{transform:scale(1,.95)}}
+@keyframes roll{0%{transform:translate(-140px,0)}50%{transform:translate(120px,-12px)}100%{transform:translate(-60px,6px)}}
+@media (prefers-color-scheme: dark){.bg{fill:#17151a}.g,.h{opacity:.4}.r{display:none}}
 </style>
 <defs>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#f2d3da" stop-opacity="0"/>
-<stop offset=".35" stop-color="#f2cdd6" stop-opacity=".75"/>
-<stop offset=".7" stop-color="#eeb6c3"/>
-<stop offset="1" stop-color="#e49aae"/>
+<stop offset="0" stop-color="#f2dadf" stop-opacity="0"/>
+<stop offset=".5" stop-color="#f2dadf" stop-opacity=".6"/>
+<stop offset="1" stop-color="#ecc6cf"/>
 </linearGradient>
-<filter id="f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="60"/></filter>
+<filter id="f" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="55"/></filter>
 <filter id="s" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
 </defs>
 <rect class="bg" width="1600" height="1000"/>
-<g class="r" filter="url(#s)" fill="#ffffff">
-<path d="M-100 90 L1700 -40 L1700 20 L-100 170 Z" opacity=".55"/>
-<path d="M-100 240 L1700 90 L1700 130 L-100 300 Z" opacity=".35"/>
+<g class="r" filter="url(#s)" fill="#ffffff" opacity=".5">
+<path d="M-100 90 L1700 -40 L1700 20 L-100 170 Z" opacity=".5"/>
+<path d="M-100 240 L1700 90 L1700 130 L-100 300 Z" opacity=".3"/>
 </g>
 <g class="g">
-<rect y="480" width="1600" height="520" fill="url(#fade)"/>
-<g filter="url(#f)">
-<ellipse cx="80" cy="1010" rx="420" ry="230" fill="#d58ea2"/>
-<ellipse cx="1520" cy="1010" rx="420" ry="230" fill="#d993a6"/>
+<rect y="700" width="1600" height="300" fill="url(#fade)"/>
+<g filter="url(#f)" opacity=".7">
+<ellipse cx="60" cy="1040" rx="380" ry="110" fill="#d9b0bc"/>
+<ellipse cx="1540" cy="1040" rx="380" ry="110" fill="#dbb3be"/>
 </g>
 </g>
-<g class="h" filter="url(#f)">
-<ellipse cx="900" cy="1000" rx="520" ry="200" fill="#f6b3b8"/>
-<ellipse cx="620" cy="1030" rx="380" ry="150" fill="#f0a1ae"/>
-<ellipse cx="1150" cy="1020" rx="300" ry="130" fill="#f7c0b4"/>
+<g class="h" filter="url(#f)" opacity=".8">
+<ellipse cx="880" cy="1040" rx="460" ry="100" fill="#f7cfc6"/>
+<ellipse cx="560" cy="1050" rx="320" ry="80" fill="#f3c2c4"/>
 </g>
 </svg>`
 
 
 const LOOK: ThemeSetArgs = {
   colors: theme,
-  backdrop: { scene: 'glow', glass: { blur: 28, opacity: 0.45 } },
+  backdrop: { scene: 'glow', glass: { blur: 28, opacity: 0.6 } },
 }
 
-// Borrowed from the reference's chat: serif words, the person's messages on
-// white rounded cards, replies with no bubble.
+// Borrowed from the reference's chat: replies in serif with no bubble, the
+// person's messages in sans on white rounded cards.
 const STYLE: ThemeSetArgs['style'] = {
-  Text: { fontFamily: ['serif'], fontSize: 17, lineHeight: 26 },
+  AssistantMessage: { fontFamily: ['serif'], fontSize: 17, lineHeight: 26 },
+  Heading: { fontFamily: ['serif'] },
   UserMessage: {
+    fontFamily: ['sans'],
     backgroundColor: '#ffffff',
     color: '#1c1b22',
     radius: 22,

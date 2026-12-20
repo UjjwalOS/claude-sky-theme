@@ -1,6 +1,6 @@
 import {
   buffer, picture, shader, scene, pointers, size, time, dt, still,
-  exp, sin, cos, length, max, min, clamp, vec2, vec3, vec4,
+  exp, sin, length, max, min, clamp, vec2, vec3, vec4,
 } from 'claude-code/shader'
 import type { Buffer } from 'claude-code/shader'
 
@@ -16,8 +16,8 @@ const trail: Buffer = buffer({ scale: 0.25, float: 16 }, p => {
     const live = q.gone > 0 ? 0 : 1
     const w = exp(-(d * d) / 12000) * live
     const vel = vec2(q.at.x - q.was.x, q.at.y - q.was.y)
-    vx = vx + vel.x * w * 0.06
-    vy = vy + vel.y * w * 0.06
+    vx = vx + vel.x * w * 0.035
+    vy = vy + vel.y * w * 0.035
     g = g + w * clamp(length(vel) * 0.04, 0, 1) * 0.12
   }
   return vec4(clamp(vx, -90, 90), clamp(vy, -90, 90), min(g, 1), 1)
@@ -28,11 +28,13 @@ const look = picture(p => {
   const s = trail.sample(p.uv)
   const span = max(size, vec2(1, 1))
 
-  // Slow liquid drift of the whole scene.
-  const flow = vec2(
-    sin(p.uv.y * 3.1 + t * 0.13) + sin(p.uv.y * 5.3 - t * 0.07) * 0.5,
-    cos(p.uv.x * 2.7 + t * 0.11) + cos(p.uv.x * 4.9 + t * 0.09) * 0.5,
-  ) * 0.045
+  // The glow's top edge rolls like slow waves and breathes up and down.
+  const wave =
+    sin(p.uv.x * 3.2 + t * 0.31) * 0.03 +
+    sin(p.uv.x * 6.1 - t * 0.23) * 0.016 +
+    sin(p.uv.x * 1.3 + t * 0.17) * 0.026
+  const breathe = 1 + 0.2 * sin(t * 0.26)
+  const flow = vec2(sin(p.uv.y * 4 + t * 0.2) * 0.012, p.uv.y * (breathe - 1) + wave * (1 - still))
 
   // One soft ring per click, gone within a second.
   let pushX = 0
@@ -44,15 +46,15 @@ const look = picture(p => {
       const d = length(off)
       const r = q.age * 650
       const k = exp(-((d - r) * (d - r)) / 500) * (1 - q.age / 0.9)
-      pushX = pushX + (off.x / max(d, 1)) * k * 14
-      pushY = pushY + (off.y / max(d, 1)) * k * 14
+      pushX = pushX + (off.x / max(d, 1)) * k * 8
+      pushY = pushY + (off.y / max(d, 1)) * k * 8
       ring = ring + k
     }
   }
 
   const uv = p.uv + flow - s.xy / span - vec2(pushX, pushY) / span
   const base = scene.sample(uv).rgb
-  const col = base + vec3(1, 0.88, 0.92) * s.z * 0.22 + vec3(1, 0.85, 0.65) * min(ring, 1) * 0.1
+  const col = base + vec3(1, 0.9, 0.93) * s.z * 0.1 + vec3(1, 0.85, 0.65) * min(ring, 1) * 0.05
   return vec4(clamp(col, vec3(0, 0, 0), vec3(1, 1, 1)), 1)
 })
 
