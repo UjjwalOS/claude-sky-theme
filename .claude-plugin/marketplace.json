@@ -1,0 +1,7 @@
+{
+  "name": "claude-sky-theme",
+  "owner": { "name": "UjjwalOS" },
+  "plugins": [
+    { "name": "color-drift", "source": "./plugins/color-drift", "description": "Animated blue-to-sunset sky glow behind Claude that follows your mouse" }
+  ]
+}
