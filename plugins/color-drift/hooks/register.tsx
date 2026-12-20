@@ -79,8 +79,8 @@ const LOOK: ThemeSetArgs = {
 // Borrowed from the reference's chat: replies in serif with no bubble, the
 // person's messages in sans on white rounded cards.
 const STYLE: ThemeSetArgs['style'] = {
-  AssistantMessage: { fontFamily: ['serif'], fontSize: 16, lineHeight: 28, paddingY: 4 },
-  Heading: { fontFamily: ['serif'] },
+  AssistantMessage: { fontFamily: ['serif'], fontSize: 16, lineHeight: 28, paddingY: 4, color: 'text-secondary' },
+  Heading: { fontFamily: ['serif'], color: 'text-primary' },
   UserMessage: {
     fontFamily: ['sans'],
     fontSize: 16,
