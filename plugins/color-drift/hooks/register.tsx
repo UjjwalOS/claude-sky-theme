@@ -71,15 +71,25 @@ const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" pr
 </svg>`
 
 
+// Reply words: a lighter grey than the theme's own text steps, per mode.
+const colors = {
+  ...theme,
+  inputs: {
+    ...theme.inputs,
+    light: { ...theme.inputs.light, 'text-assistant-message': '#6f6c79' as const },
+    dark: { ...theme.inputs.dark, 'text-assistant-message': '#b3b0bc' as const },
+  },
+}
+
 const LOOK: ThemeSetArgs = {
-  colors: theme,
+  colors,
   backdrop: { scene: 'glow', glass: { blur: 28, opacity: 0.6 } },
 }
 
 // Borrowed from the reference's chat: replies in serif with no bubble, the
 // person's messages in sans on white rounded cards.
 const STYLE: ThemeSetArgs['style'] = {
-  AssistantMessage: { fontFamily: ['serif'], fontSize: 16, lineHeight: 28, paddingX: 0, paddingY: 4, color: 'text-muted' },
+  AssistantMessage: { fontFamily: ['serif'], fontSize: 16, lineHeight: 28, paddingX: 0, paddingY: 4, color: 'text-assistant-message' },
   Heading: { fontFamily: ['serif'], color: 'text-primary' },
   UserMessage: {
     fontFamily: ['sans'],
