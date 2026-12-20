@@ -45,10 +45,10 @@ const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" pr
 @keyframes breathe{0%{transform:scale(1,.7)}100%{transform:scale(1,1.25)}}
 @keyframes roll{0%{transform:translate(-260px,10px) scale(1,.8)}100%{transform:translate(260px,-10px) scale(1,1.2)}}
 @media (prefers-color-scheme: dark){
-.bg{fill:#141116}
-.a0{stop-color:#4a2236}.a1{stop-color:#7a3350}
-.p0{stop-color:#d0707c}.m0{stop-color:#6a3a78}
-.h{opacity:.6}
+.bg{fill:#18161a}
+.a0{stop-color:#3b2c33}.a1{stop-color:#5e434d}
+.p0{stop-color:#9a7272}.m0{stop-color:#5c4450}
+.h{opacity:.55}.k{opacity:.7}
 }
 </style>
 <defs>
