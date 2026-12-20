@@ -1,6 +1,6 @@
 # Claude glow theme
 
-A calm theme for the Claude desktop and mobile apps. The screen stays a soft cool grey while a dusty rose and peach glow breathes slowly along the bottom edge, with faint light streaks near the top. Your messages sit on white rounded cards in a sans-serif font, and replies are set in serif with no bubble. In the desktop app, moving the mouse gently stirs the glow and each click sends out a soft ripple. Dark mode dims the scene so text stays readable.
+A calm theme for the Claude desktop and mobile apps. The screen stays a soft cool grey while a dusty rose and peach glow breathes slowly along the bottom edge. Your messages sit on white rounded cards in a sans-serif font, and replies are set in serif with no bubble. In the desktop app, moving the mouse gently stirs the glow and each click sends out a soft ripple. Dark mode dims the scene so text stays readable.
 
 ## Install
 

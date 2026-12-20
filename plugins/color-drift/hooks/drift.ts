@@ -30,10 +30,10 @@ const look = picture(p => {
 
   // The glow's top edge rolls like slow waves and breathes up and down.
   const wave =
-    sin(p.uv.x * 3.2 + t * 0.31) * 0.03 +
-    sin(p.uv.x * 6.1 - t * 0.23) * 0.016 +
-    sin(p.uv.x * 1.3 + t * 0.17) * 0.026
-  const breathe = 1 + 0.2 * sin(t * 0.26)
+    sin(p.uv.x * 3.2 + t * 0.55) * 0.035 +
+    sin(p.uv.x * 6.1 - t * 0.41) * 0.018 +
+    sin(p.uv.x * 1.3 + t * 0.33) * 0.03
+  const breathe = 1 + 0.25 * sin(t * 0.45)
   const flow = vec2(sin(p.uv.y * 4 + t * 0.2) * 0.012, p.uv.y * (breathe - 1) + wave * (1 - still))
 
   // One soft ring per click, gone within a second.
@@ -58,4 +58,4 @@ const look = picture(p => {
   return vec4(clamp(col, vec3(0, 0, 0), vec3(1, 1, 1)), 1)
 })
 
-export default shader({ fps: 60, passes: [trail, look] })
+export default shader({ fps: 30, passes: [trail, look] })

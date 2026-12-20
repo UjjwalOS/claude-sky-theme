@@ -37,11 +37,12 @@ const { theme, problems } = makeColors({
 const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
 <style>
 .bg{fill:#ebeaeb}
-.g{transform-box:view-box;transform-origin:50% 100%;animation:breathe 14s ease-in-out infinite alternate}
-.h{transform-box:view-box;transform-origin:50% 100%;animation:roll 24s ease-in-out infinite alternate}
-@keyframes breathe{0%{transform:scale(1,.8)}50%{transform:scale(1.02,1.15)}100%{transform:scale(1,.95)}}
-@keyframes roll{0%{transform:translate(-140px,0)}50%{transform:translate(120px,-12px)}100%{transform:translate(-60px,6px)}}
-@media (prefers-color-scheme: dark){.bg{fill:#17151a}.g,.h{opacity:.4}.r{display:none}}
+.g{transform-box:view-box;transform-origin:50% 100%;animation:breathe 9s ease-in-out infinite alternate}
+.h{transform-box:view-box;transform-origin:50% 100%;animation:roll 13s ease-in-out infinite alternate}
+.k{transform-box:view-box;transform-origin:50% 100%;animation:roll 17s ease-in-out infinite alternate-reverse}
+@keyframes breathe{0%{transform:scale(1,.7)}100%{transform:scale(1,1.25)}}
+@keyframes roll{0%{transform:translate(-260px,10px) scale(1,.8)}100%{transform:translate(260px,-10px) scale(1,1.2)}}
+@media (prefers-color-scheme: dark){.bg{fill:#17151a}.g,.h,.k{opacity:.4}}
 </style>
 <defs>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
@@ -49,48 +50,27 @@ const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" pr
 <stop offset=".5" stop-color="#f2dadf" stop-opacity=".6"/>
 <stop offset="1" stop-color="#ecc6cf"/>
 </linearGradient>
-<filter id="f" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="55"/></filter>
-<filter id="s" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+<radialGradient id="p"><stop offset="0" stop-color="#f7cbc2" stop-opacity=".9"/><stop offset="1" stop-color="#f7cbc2" stop-opacity="0"/></radialGradient>
+<radialGradient id="m"><stop offset="0" stop-color="#dba9b8" stop-opacity=".8"/><stop offset="1" stop-color="#dba9b8" stop-opacity="0"/></radialGradient>
 </defs>
 <rect class="bg" width="1600" height="1000"/>
-<g class="r" filter="url(#s)" fill="#ffffff" opacity=".5">
-<path d="M-100 90 L1700 -40 L1700 20 L-100 170 Z" opacity=".5"/>
-<path d="M-100 240 L1700 90 L1700 130 L-100 300 Z" opacity=".3"/>
-</g>
-<g class="g">
-<rect y="700" width="1600" height="300" fill="url(#fade)"/>
-<g filter="url(#f)" opacity=".7">
-<ellipse cx="60" cy="1040" rx="380" ry="110" fill="#d9b0bc"/>
-<ellipse cx="1540" cy="1040" rx="380" ry="110" fill="#dbb3be"/>
-</g>
-</g>
-<g class="h" filter="url(#f)" opacity=".8">
-<ellipse cx="880" cy="1040" rx="460" ry="100" fill="#f7cfc6"/>
-<ellipse cx="560" cy="1050" rx="320" ry="80" fill="#f3c2c4"/>
-</g>
+<rect class="g" y="700" width="1600" height="300" fill="url(#fade)"/>
+<ellipse class="h" cx="800" cy="1020" rx="620" ry="210" fill="url(#p)"/>
+<ellipse class="k" cx="300" cy="1030" rx="520" ry="200" fill="url(#m)"/>
+<ellipse class="k" cx="1350" cy="1030" rx="520" ry="200" fill="url(#m)"/>
 </svg>`
 
 
-// Reply words: a lighter grey than the theme's own text steps, per mode.
-const colors = {
-  ...theme,
-  inputs: {
-    ...theme.inputs,
-    light: { ...theme.inputs.light, 'text-assistant-message': '#6f6c79' as const },
-    dark: { ...theme.inputs.dark, 'text-assistant-message': '#b3b0bc' as const },
-  },
-}
-
 const LOOK: ThemeSetArgs = {
-  colors,
+  colors: theme,
   backdrop: { scene: 'glow', glass: { blur: 28, opacity: 0.6 } },
 }
 
 // Borrowed from the reference's chat: replies in serif with no bubble, the
 // person's messages in sans on white rounded cards.
 const STYLE: ThemeSetArgs['style'] = {
-  AssistantMessage: { fontFamily: ['serif'], fontSize: 16, lineHeight: 28, paddingX: 0, paddingY: 4, color: 'text-assistant-message' },
-  Heading: { fontFamily: ['serif'], color: 'text-primary' },
+  AssistantMessage: { fontFamily: ['serif'], fontSize: 16, lineHeight: 28, paddingX: 0, paddingY: 4 },
+  Heading: { fontFamily: ['serif'] },
   UserMessage: {
     fontFamily: ['sans'],
     fontSize: 16,
