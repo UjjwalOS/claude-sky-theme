@@ -34,49 +34,50 @@ const { theme, problems } = makeColors({
 })
 
 // Matched to the new.computer/dot video: cool grey, a dusty rose glow breathing at the bottom.
-const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1600" preserveAspectRatio="xMidYMid slice">
+const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
 <style>
 .bg{fill:#ebeaeb}
 .g{transform-box:view-box;transform-origin:50% 100%;animation:breathe 12s ease-in-out infinite alternate}
 .h{transform-box:view-box;transform-origin:50% 100%;animation:roll 23s ease-in-out infinite alternate}
-.r{transform-box:view-box;transform-origin:0 0;animation:rays 30s ease-in-out infinite alternate}
-@keyframes breathe{0%{transform:scale(1,.75)}50%{transform:scale(1.04,1.18)}100%{transform:scale(.98,.92)}}
-@keyframes roll{0%{transform:translate(-70px,0)}50%{transform:translate(60px,-30px)}100%{transform:translate(-30px,10px)}}
-@keyframes rays{0%{transform:rotate(0deg);opacity:.5}100%{transform:rotate(3deg);opacity:.9}}
-@media (prefers-color-scheme: dark){.bg{fill:#17151a}.g,.h{opacity:.5}.r{display:none}}
+.r{animation:rays 30s ease-in-out infinite alternate}
+@keyframes breathe{0%{transform:scale(1,.85)}50%{transform:scale(1.03,1.12)}100%{transform:scale(.99,.95)}}
+@keyframes roll{0%{transform:translate(-110px,0)}50%{transform:translate(100px,-25px)}100%{transform:translate(-50px,10px)}}
+@keyframes rays{0%{opacity:.45}100%{opacity:.85}}
+@media (prefers-color-scheme: dark){.bg{fill:#17151a}.g,.h{opacity:.6}.r{display:none}}
 </style>
 <defs>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#f2dadf" stop-opacity="0"/>
-<stop offset=".45" stop-color="#f2dadf" stop-opacity=".8"/>
-<stop offset=".75" stop-color="#f0cfd5"/>
-<stop offset="1" stop-color="#e3bcc5"/>
+<stop offset="0" stop-color="#f2d3da" stop-opacity="0"/>
+<stop offset=".35" stop-color="#f2cdd6" stop-opacity=".75"/>
+<stop offset=".7" stop-color="#eeb6c3"/>
+<stop offset="1" stop-color="#e49aae"/>
 </linearGradient>
-<filter id="f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="70"/></filter>
-<filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="28"/></filter>
+<filter id="f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="60"/></filter>
+<filter id="s" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
 </defs>
-<rect class="bg" width="1000" height="1600"/>
+<rect class="bg" width="1600" height="1000"/>
 <g class="r" filter="url(#s)" fill="#ffffff">
-<path d="M-100 120 L1100 -60 L1100 10 L-100 210 Z" opacity=".55"/>
-<path d="M-100 330 L1100 120 L1100 170 L-100 400 Z" opacity=".35"/>
+<path d="M-100 90 L1700 -40 L1700 20 L-100 170 Z" opacity=".55"/>
+<path d="M-100 240 L1700 90 L1700 130 L-100 300 Z" opacity=".35"/>
 </g>
 <g class="g">
-<rect y="1000" width="1000" height="600" fill="url(#fade)"/>
+<rect y="480" width="1600" height="520" fill="url(#fade)"/>
 <g filter="url(#f)">
-<ellipse cx="60" cy="1620" rx="320" ry="220" fill="#c9a5aa"/>
-<ellipse cx="960" cy="1620" rx="320" ry="220" fill="#cda6ac"/>
+<ellipse cx="80" cy="1010" rx="420" ry="230" fill="#d58ea2"/>
+<ellipse cx="1520" cy="1010" rx="420" ry="230" fill="#d993a6"/>
 </g>
 </g>
 <g class="h" filter="url(#f)">
-<ellipse cx="560" cy="1600" rx="360" ry="170" fill="#f8d0c5"/>
-<ellipse cx="400" cy="1640" rx="260" ry="120" fill="#f2b7ae"/>
+<ellipse cx="900" cy="1000" rx="520" ry="200" fill="#f6b3b8"/>
+<ellipse cx="620" cy="1030" rx="380" ry="150" fill="#f0a1ae"/>
+<ellipse cx="1150" cy="1020" rx="300" ry="130" fill="#f7c0b4"/>
 </g>
 </svg>`
 
 
 const LOOK: ThemeSetArgs = {
   colors: theme,
-  backdrop: { scene: 'glow', glass: { blur: 28, opacity: 0.6 } },
+  backdrop: { scene: 'glow', glass: { blur: 28, opacity: 0.45 } },
 }
 
 // Borrowed from the reference's chat: serif words, the person's messages on
