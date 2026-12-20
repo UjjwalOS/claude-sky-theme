@@ -68,13 +68,13 @@ const GLOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" pr
 </svg>`
 
 
-// The person's message card: white by day, a soft plum-grey by night.
+// The person's message card: white in both modes.
 const colors = {
   ...theme,
   inputs: {
     ...theme.inputs,
     light: { ...theme.inputs.light, 'bg-user-message': '#ffffff' as const, 'text-user-message': '#1c1b22' as const },
-    dark: { ...theme.inputs.dark, 'bg-user-message': '#2e2831' as const, 'text-user-message': '#f2edf1' as const },
+    dark: { ...theme.inputs.dark, 'bg-user-message': '#ffffff' as const, 'text-user-message': '#1c1b22' as const },
   },
 }
 
