@@ -83,12 +83,14 @@ const STYLE: ThemeSetArgs['style'] = {
   Heading: { fontFamily: ['serif'] },
   UserMessage: {
     fontFamily: ['sans'],
+    fontSize: 16,
+    lineHeight: 24,
     backgroundColor: '#ffffff',
     color: '#1c1b22',
     radius: 22,
     paddingX: 16,
     paddingY: 12,
-    shadow: { y: 2, blur: 10, color: '#00000014' },
+    shadow: { y: 6, blur: 28, color: '#0000000d' },
   },
 }
 
